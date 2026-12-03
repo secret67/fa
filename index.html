@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>FA Showcase</title>
+<title>FA Showcase</title><link rel="icon" type="image/png" href="img/fa-icon.png"><link rel="apple-touch-icon" href="img/fa-touch.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800&family=Readex+Pro:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
@@ -228,6 +228,26 @@ h2 { font-size: clamp(30px, 5.2vw, 54px); line-height: 1.4; margin: 10px 0 8px; 
 .go { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 12px 24px; border-radius: 999px; text-decoration: none; color: #061015; font-weight: 500; background: var(--blue);
   box-shadow: 0 0 40px -6px rgba(92,200,224,.7); transition: box-shadow .3s, scale .15s; }
 .go:hover { box-shadow: 0 0 60px -4px rgba(92,200,224,.9); } .go:active { scale: .96; }
+/* Windows download: the Store first (filled, glowing), the .exe second (outlined); stacked when narrow */
+.get { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 18px; margin: 30px auto 0; text-align: start; }
+.get-opt { display: flex; flex-direction: column; gap: 10px; width: 270px; max-width: 100%; }
+.get-btn { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 8px 26px; border-radius: 999px; text-decoration: none; font-family: var(--f-body); transition: box-shadow .3s, background-color .3s, scale .15s; }
+.get-btn:active { scale: .97; }
+.get-ico { width: 26px; height: 26px; flex: none; }
+.get-txt { display: flex; flex-direction: column; gap: 3px; line-height: 1.1; }
+.get-txt small { font-size: 12px; opacity: .75; }
+.get-txt b { font-size: 17px; font-weight: 500; white-space: nowrap; }
+.get-store { color: #061015; background: var(--blue); box-shadow: 0 0 40px -6px rgba(92,200,224,.7); }
+.get-store:hover { box-shadow: 0 0 60px -4px rgba(92,200,224,.9); }
+.get-exe { color: var(--ink); background: rgba(232,238,242,.03); box-shadow: inset 0 0 0 1px var(--hair); }
+.get-exe:hover { background: rgba(92,200,224,.08); box-shadow: inset 0 0 0 1px var(--blue); }
+.get-perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; margin: 0; padding: 0; list-style: none; color: var(--mute); font-size: 13px; }
+.get-perks li { display: inline-flex; align-items: center; gap: 6px; }
+.get-perks li::before { content: ""; width: 9px; height: 5px; border: solid var(--blue); border-width: 0 0 2px 2px; transform: translateY(-2px) rotate(-45deg); }
+.get p.get-note { margin: 0; color: var(--mute); font-size: 13px; line-height: 1.6; text-align: center; }
+.orbit { width: min(560px, 92vw, 48svh); } /* smaller so the download buttons fit in the first screen */
+@media (max-width: 600px) { .get { flex-direction: column; align-items: center; } }
+@media (prefers-reduced-motion: reduce) { .get-btn { transition: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; } .grain { animation: none; }
@@ -265,6 +285,16 @@ h2 { font-size: clamp(30px, 5.2vw, 54px); line-height: 1.4; margin: 10px 0 8px; 
       <div class="eyebrow">FA · FONT ART</div>
       <h1>استوديو رسم <em>كامل</em></h1>
       <p class="lede">طبقات، فرش، ألوان مائية وزيتية، وحفظ PSD. على ويندوز وتابلت أندرويد.</p>
+      <div class="get">
+        <div class="get-opt">
+          <a class="get-btn get-store" href="https://apps.microsoft.com/detail/9PGV87PXGPG8"><svg class="get-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 9V8a5 5 0 0 1 10 0v1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4" y="9" width="24" height="19" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10.5" y="13" width="5" height="5" fill="#f25022"/><rect x="16.5" y="13" width="5" height="5" fill="#7fba00"/><rect x="10.5" y="19" width="5" height="5" fill="#00a4ef"/><rect x="16.5" y="19" width="5" height="5" fill="#ffb900"/></svg><span class="get-txt"><small>حمّل من</small><b dir="ltr">Microsoft Store</b></span></a>
+          <ul class="get-perks"><li>مُوصى به</li><li>بدون تحذيرات</li><li>تحديثات تلقائية</li></ul>
+        </div>
+        <div class="get-opt">
+          <a class="get-btn get-exe" href="https://github.com/secret67/fa-beta/releases/latest/download/FA-Beta-Setup-1.16.0-beta.1.exe"><svg class="get-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="get-txt"><b>تحميل مباشر <bdi dir="ltr">(.exe)</bdi></b></span></a>
+          <p class="get-note">للأجهزة بدون متجر. ممكن يطلع تحذير من ويندوز: اضغط <bdi dir="ltr">More info</bdi> ثم <bdi dir="ltr">Run anyway</bdi></p>
+        </div>
+      </div>
       <div class="hint">MOVE TO TILT · DRAG TO SPIN</div>
     </div>
   </section>
@@ -420,9 +450,18 @@ h2 { font-size: clamp(30px, 5.2vw, 54px); line-height: 1.4; margin: 10px 0 8px; 
 
   <section class="mark gutter" aria-label="FA Font Art">
     <img src="img/tile.png" alt="أيقونة FA">
-    <div class="name">FA</div>
     <div class="sub">FONT ART</div>
     <p>برنامج واحد بدل Photoshop و Procreate و Clip Studio.</p>
+    <div class="get">
+      <div class="get-opt">
+        <a class="get-btn get-store" href="https://apps.microsoft.com/detail/9PGV87PXGPG8"><svg class="get-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 9V8a5 5 0 0 1 10 0v1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4" y="9" width="24" height="19" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10.5" y="13" width="5" height="5" fill="#f25022"/><rect x="16.5" y="13" width="5" height="5" fill="#7fba00"/><rect x="10.5" y="19" width="5" height="5" fill="#00a4ef"/><rect x="16.5" y="19" width="5" height="5" fill="#ffb900"/></svg><span class="get-txt"><small>حمّل من</small><b dir="ltr">Microsoft Store</b></span></a>
+        <ul class="get-perks"><li>مُوصى به</li><li>بدون تحذيرات</li><li>تحديثات تلقائية</li></ul>
+      </div>
+      <div class="get-opt">
+        <a class="get-btn get-exe" href="https://github.com/secret67/fa-beta/releases/latest/download/FA-Beta-Setup-1.16.0-beta.1.exe"><svg class="get-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="get-txt"><b>تحميل مباشر <bdi dir="ltr">(.exe)</bdi></b></span></a>
+        <p class="get-note">للأجهزة بدون متجر. ممكن يطلع تحذير من ويندوز: اضغط <bdi dir="ltr">More info</bdi> ثم <bdi dir="ltr">Run anyway</bdi></p>
+      </div>
+    </div>
     <a class="go" href="site/index.html">ادخل صفحة FA <span aria-hidden="true">←</span></a>
   </section>
 </main>
