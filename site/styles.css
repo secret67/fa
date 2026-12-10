@@ -143,7 +143,7 @@ ul { padding: 0; list-style: none; }
 .dl-card h3 { font-size: 1.25rem; }
 .dl-card p { color: var(--muted); flex: 1; margin-block-end: 10px; }
 /* Apple badge: official SVG, unchanged. Height 48px; clear space 12px (1/4 of badge height). */
-.app-badge { display: inline-block; padding: 12px; margin-inline-start: -12px; line-height: 0; }
+.app-badge { display: inline-block; padding: 12px; margin: -12px; line-height: 0; }
 .app-badge img { display: block; height: 48px; width: auto; }
 .dl-main { background: linear-gradient(160deg, #1e3a44, var(--surface) 70%); border-color: rgba(92, 200, 224, .35); }
 /* Windows: the Store first (recommended, filled), the .exe second (outlined); one column when narrow */
