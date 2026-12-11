@@ -249,8 +249,8 @@ h2 { font-size: clamp(30px, 5.2vw, 54px); line-height: 1.4; margin: 10px 0 8px; 
 .orbit { width: min(560px, 92vw, 48svh); } /* smaller so the download buttons fit in the first screen */
 @media (max-width: 600px) { .get { flex-direction: column; align-items: center; } }
 @media (prefers-reduced-motion: reduce) { .get-btn { transition: none; } }
-/* Apple badge: official SVG, unchanged. Badge and Microsoft Store button share one height (56px desktop, 48px mobile).
-   Clear space = 1/4 of badge height (14px desktop, 12px mobile). Hover moves the wrapper only. */
+/* Apple badge: official SVG, unchanged. Badge and Microsoft Store button share one height (56px desktop, 54px under 768px).
+   Clear space = 1/4 of badge height (14px gap, which is at least 13.5px at 54px). Hover moves the wrapper only. */
 .get:has(.app-store-opt) { gap: 16px; }
 .app-store-opt { width: auto; align-self: flex-start; }
 .app-store-btn { display: flex; align-items: center; justify-content: center; padding: 14px; margin: -14px; border-radius: 14px; text-decoration: none; transition: transform .2s ease; }
@@ -261,11 +261,16 @@ h2 { font-size: clamp(30px, 5.2vw, 54px); line-height: 1.4; margin: 10px 0 8px; 
 .copy .get-exe { min-height: 44px; padding-top: 0; padding-bottom: 0; }
 .app-store-btn:focus-visible, .get-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 @media (max-width: 480px) {
-  .app-store-btn { padding: 12px; margin: -12px; }
-  .app-store-btn img { height: 48px; }
-  .get-btn.get-store { min-height: 48px; }
   .dots-nav { bottom: 8px; right: 50%; transform: translateX(50%); flex-direction: row; }
   .get-perks { margin-bottom: 36px; }
+}
+/* Under 768px the store row stacks: badge first, then Microsoft Store; both 260px wide, centred, 54px tall, 14px apart */
+@media (max-width: 767px) {
+  .get.stores { flex-direction: column; align-items: center; gap: 14px; }
+  .get.stores .get-opt { width: 260px; align-self: center; }
+  .app-store-btn { box-sizing: border-box; width: 260px; margin: -12px 0; padding: 12px; }
+  .app-store-btn img { height: 54px; }
+  .get-btn.get-store { box-sizing: border-box; width: 260px; height: 54px; min-height: 54px; }
 }
 @media (prefers-reduced-motion: reduce) { .app-store-btn, .app-store-btn:hover { transition: none; transform: none; } }
 
@@ -304,7 +309,7 @@ h2 { font-size: clamp(30px, 5.2vw, 54px); line-height: 1.4; margin: 10px 0 8px; 
     <div class="copy">
       <div class="eyebrow">FA · FONT ART</div>
       <h1>استوديو رسم <em>كامل</em></h1>
-      <p class="lede">طبقات، فرش، ألوان مائية وزيتية، وحفظ PSD. على ويندوز، آيفون، آيباد وتابلت أندرويد.</p>
+      <p class="lede">طبقات، فرش، ألوان مائية وزيتية، وحفظ <bdi>PSD.</bdi> على ويندوز، آيفون، آيباد وتابلت أندرويد.</p>
       <div class="get stores">
         <div class="get-opt app-store-opt">
           <a class="app-store-btn" href="https://apps.apple.com/app/id6844873831"><img src="assets/download-on-the-app-store-black.svg" alt="حمّله من App Store" height="56"></a>
@@ -476,7 +481,7 @@ h2 { font-size: clamp(30px, 5.2vw, 54px); line-height: 1.4; margin: 10px 0 8px; 
   <section class="mark gutter" aria-label="FA Font Art">
     <img src="img/tile.png" alt="أيقونة FA">
     <div class="sub">FONT ART</div>
-    <p>برنامج واحد بدل Photoshop و Procreate و Clip Studio.</p>
+    <p>برنامج واحد بدل <bdi>Photoshop</bdi> و<bdi>Procreate</bdi> و<bdi>Clip Studio.</bdi></p>
     <div class="get">
       <div class="get-opt">
         <a class="get-btn get-store" href="https://apps.microsoft.com/detail/9PGV87PXGPG8"><svg class="get-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 9V8a5 5 0 0 1 10 0v1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4" y="9" width="24" height="19" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10.5" y="13" width="5" height="5" fill="#f25022"/><rect x="16.5" y="13" width="5" height="5" fill="#7fba00"/><rect x="10.5" y="19" width="5" height="5" fill="#00a4ef"/><rect x="16.5" y="19" width="5" height="5" fill="#ffb900"/></svg><span class="get-txt"><small>حمّل من</small><b dir="ltr">Microsoft Store</b></span></a>
